@@ -1,5 +1,12 @@
 import { describe, expect, it } from "vitest";
-import { isSet, normaliseNumber, telHref, waHref } from "./shop";
+import {
+  isSet,
+  mapsHref,
+  normaliseNumber,
+  telHref,
+  waHref,
+  waNumber,
+} from "./shop";
 
 describe("isSet", () => {
   it("marks the shipped placeholders as unset", () => {
@@ -11,21 +18,20 @@ describe("isSet", () => {
   });
 
   it("marks real pasted values as set", () => {
-    expect(isSet("Panchkoshi Rd, Keshav Vihar Colony, Varanasi 221002")).toBe(
-      true,
-    );
-    expect(isSet("9:30 am – 9:00 pm")).toBe(true);
+    expect(isSet("Sector 143B, Noida 201304")).toBe(true);
+    expect(isSet("Open daily, 8 AM – 11 PM")).toBe(true);
   });
 });
 
 describe("normaliseNumber", () => {
   it("keeps a bare 10-digit number", () => {
-    expect(normaliseNumber("7784875577")).toBe("7784875577");
+    expect(normaliseNumber("8595729548")).toBe("8595729548");
   });
 
   it("strips spaces, dashes and a leading +91", () => {
+    expect(normaliseNumber("+91 85957 29548")).toBe("8595729548");
     expect(normaliseNumber("+91 98765 43210")).toBe("9876543210");
-    expect(normaliseNumber("912-016-8580")).toBe("9120168580");
+    expect(normaliseNumber("98765-43210")).toBe("9876543210");
   });
 
   it("leaves placeholder text with no digits", () => {
@@ -35,20 +41,35 @@ describe("normaliseNumber", () => {
 
 describe("telHref", () => {
   it("builds a tel link with the country code", () => {
-    expect(telHref("7784875577")).toBe("tel:+917784875577");
+    expect(telHref("8595729548")).toBe("tel:+918595729548");
+    expect(telHref()).toBe("tel:+918595729548");
   });
 });
 
 describe("waHref", () => {
   it("builds a wa.me link with an encoded message", () => {
-    expect(waHref("Hello, do you have this in stock?", "7784875577")).toBe(
-      "https://wa.me/917784875577?text=" +
+    expect(waHref("Hello, do you have this in stock?", "8595729548")).toBe(
+      "https://wa.me/918595729548?text=" +
         encodeURIComponent("Hello, do you have this in stock?"),
     );
   });
 
-  it("normalises the number before building the link", () => {
-    const href = waHref("Hello", "+91 9120168580");
-    expect(href.startsWith("https://wa.me/919120168580?text=")).toBe(true);
+  it("normalises the configured shop number before building the link", () => {
+    expect(waNumber).toBe("8595729548");
+    const href = waHref("Hello");
+    expect(href.startsWith("https://wa.me/918595729548?text=")).toBe(true);
+  });
+
+  it("normalises a passed number before building the link", () => {
+    const href = waHref("Hello", "+91 98765 43210");
+    expect(href.startsWith("https://wa.me/919876543210?text=")).toBe(true);
+  });
+});
+
+describe("mapsHref", () => {
+  it("returns the verified Life Pharmacy Google Maps Place URL", () => {
+    expect(mapsHref()).toBe(
+      "https://www.google.com/maps/place/?q=place_id:ChIJyTPMyUrpDDkRsqm2HGAgu9s",
+    );
   });
 });

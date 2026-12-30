@@ -13,7 +13,7 @@ const questions = [
   ],
   [
     "Does the pharmacy deliver to my street?",
-    "Include your neighbourhood and postcode in your enquiry. The team can then check delivery coverage before you share a full address.",
+    "Include your neighbourhood and PIN code in your enquiry. The team can then check delivery coverage before you share a full address.",
   ],
   [
     "Can I collect my order instead?",

@@ -49,8 +49,15 @@ export function waHref(
   return `https://wa.me/91${digits}?text=${encodeURIComponent(message)}`;
 }
 
-/** Google Maps search for the shop, built from the block’s name and address. */
+/** Google Maps link for the shop, preferring a verified Place URL when set. */
 export function mapsHref(): string {
+  if (
+    "mapsUrl" in shop &&
+    typeof shop.mapsUrl === "string" &&
+    isSet(shop.mapsUrl)
+  ) {
+    return shop.mapsUrl;
+  }
   const query = `${shop.name}, ${shop.address}`;
   return `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(query)}`;
 }

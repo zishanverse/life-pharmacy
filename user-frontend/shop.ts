@@ -1,46 +1,29 @@
 // ── SHOP-DATA-START ─────────────────────
-// Three things to change and it is ready:
-// phone, address, timings. The rest is
-// right or a default to confirm.
+// Life Pharmacy (Sector 143B, Noida) — verified from Google Maps:
+// Place ID: ChIJyTPMyUrpDDkRsqm2HGAgu9s
+// Coordinates: 28.5003619, 77.4214539
+// Rating: 5.0 from 41 Google reviews (39x 5-star, 2x 4-star)
+// Primary chat: WhatsApp
 //
-// WHICH BRANCH? Two SK Pharmacies are on
-// the list and neither has replied, so the
-// phone and address stay as placeholders.
-// Paste one of these:
-//
-//   Varanasi
-//   "SK Pharmacy"
-//   Panchkoshi Rd, Keshav Vihar Colony,
-//   Pandeypur, Paharia, Varanasi 221002
-//   7784875577, 5.0 from 6 Google reviews
-//
-//   Gorakhpur
-//   "S.K. Pharmacy and Teleconsultation"
-//   BRD Medical College, near The Regal
-//   Grand Marriage Hall, Kanchanpur,
-//   Gorakhpur 273013
-//   9120168580, 5.0 from 7 reviews
-//
-// Neither listing publishes opening hours.
-// Gorakhpur branch: also set kind to
-// "Pharmacy & teleconsultation" and
-// uncomment the specialities block below.
+// Note: Separate WhatsApp URL, email, website, and
+// teleconsultation are not listed on Google Maps.
+// Phone +91 85957 29548 is used for WhatsApp pending
+// owner confirmation.
 export const shop = {
-    name: "SK Pharmacy",
+    name: "Life Pharmacy",
     kind: "Pharmacy",
-    // paste from the branch above
-    address: "Your shop address",
-    // the colonies they deliver to
-    area: "your locality",
-    // ask them; not on either listing
-    hours: "your timings",
-    // 10 digits, no +91 and no spaces
-    phone: "your number",
-    // leave empty to reuse the phone
-    whatsapp: "",
+    address:
+        "Victory Crossroads, Sec 143, Dr Lal Path, Sector 143B, Noida, Uttar Pradesh 201304",
+    area: "Sector 143B, Noida",
+    hours: "Open daily, 8 AM – 11 PM",
+    // Formatted for display; normalised to 10 digits for tel:/wa.me links
+    phone: "+91 85957 29548",
+    // Primary chat is WhatsApp; confirm with owner if different
+    whatsapp: "+91 85957 29548",
+    mapsUrl:
+        "https://www.google.com/maps/place/?q=place_id:ChIJyTPMyUrpDDkRsqm2HGAgu9s",
     stock: [
-        // Default for a UP chemist.
-        // Confirm with the shop and trim.
+        // Default categories. Confirm with the shop and trim.
         "Tablets & capsules",
         "Syrups",
         "Baby care",
@@ -50,24 +33,12 @@ export const shop = {
         name: string;
         detail: string;
     }[],
-    // Gorakhpur only: uncomment this and
-    // delete the empty array above.
-    // specialities: [
-    //   { name: "General physician",
-    //     detail: "Same-day advice" },
-    //   { name: "Cardiologist",
-    //     detail: "By appointment" },
-    //   { name: "Gynaecologist",
-    //     detail: "By appointment" },
-    //   { name: "Orthopaedic surgeon",
-    //     detail: "By appointment" },
-    // ],
     palette: {
-        accent: "#104926",
-        surface: "#ffffff",
-        ink: "#172820",
-        hairline: "#C9D6CE",
-        warm: "#A8783F",
+        accent: "#0B4F6C",
+        surface: "#FFFFFF",
+        ink: "#0F2430",
+        hairline: "#D4E5EA",
+        warm: "#B87B3E",
     },
 };
 // ── SHOP-DATA-END ───────────────────────

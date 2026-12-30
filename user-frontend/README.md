@@ -1,4 +1,4 @@
-# SK Pharmacy storefront
+# Life Pharmacy storefront
 
 Run `npm ci` and `npm run dev` to open the Next.js storefront at http://localhost:3000. Run `npm run build` to export static files into `out/`. Use `npm start` to preview the export.
 
@@ -12,7 +12,7 @@ Run `npm ci` and `npm run dev` to open the Next.js storefront at http://localhos
 
 ## Shop setup
 
-Edit [shop.ts](shop.ts) and rebuild. Confirm the branch name, phone, WhatsApp number, address, delivery area, hours and stock categories before publishing. Use ten-digit Indian numbers. A blank WhatsApp field falls back to the phone number. If neither is configured, search displays an enquiry for copying and sending is unavailable. Unconfirmed contact details stay hidden.
+Edit [shop.ts](shop.ts) and rebuild. It holds the verified business details and Google Maps `mapsUrl` for Life Pharmacy (Sector 143B, Noida), along with hours, delivery area and stock categories. Confirm the phone and WhatsApp number before publishing. Use ten-digit Indian numbers. A blank WhatsApp field falls back to the phone number. If neither is configured, search displays an enquiry for copying and sending is unavailable. Unconfirmed contact details stay hidden.
 
 For teleconsultations, set the shop kind and populate the specialities list. The site has no database or order-processing server.
 
