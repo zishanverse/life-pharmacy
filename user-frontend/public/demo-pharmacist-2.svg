@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 240" width="240" height="240" role="img" aria-label="Sample illustration portrait of pharmacist 2">
+  <rect width="240" height="240" rx="16" fill="#D4E5EA" />
+  <circle cx="120" cy="108" r="88" fill="#E9F2F5" />
+  <circle cx="120" cy="108" r="70" fill="none" stroke="#0B4F6C" stroke-opacity="0.12" stroke-width="2" />
+
+  <g clip-path="url(#p2-clip)">
+    <!-- Back hair contour -->
+    <path d="M79 96 C78 62 98 46 120 46 C142 46 162 62 161 96 L163 136 C163 144 152 149 144 146 L96 146 C88 149 77 144 77 136 Z" fill="#0F2430" />
+    <!-- Shoulders and lab coat -->
+    <path d="M40 228 C46 176 75 156 120 156 C165 156 194 176 200 228 Z" fill="#FFFFFF" stroke="#0B4F6C" stroke-opacity="0.18" stroke-width="2" />
+    <!-- Inner teal blouse -->
+    <path d="M98 156 C105 166 112 172 120 172 C128 172 135 166 142 156 L120 200 Z" fill="#0B4F6C" />
+    <!-- Coat lapels -->
+    <path d="M96 156 L80 184 L100 192 L114 218 L120 200 Z" fill="#F2F7F9" stroke="#0B4F6C" stroke-opacity="0.22" stroke-width="1.5" stroke-linejoin="round" />
+    <path d="M144 156 L160 184 L140 192 L126 218 L120 200 Z" fill="#F2F7F9" stroke="#0B4F6C" stroke-opacity="0.22" stroke-width="1.5" stroke-linejoin="round" />
+    <!-- Subtle pharmacy cross pin -->
+    <rect x="148" y="185" width="18" height="18" rx="4" fill="#D4E5EA" stroke="#0B4F6C" stroke-width="1.2" />
+    <path d="M155.5 189.5 H158.5 V192.5 H161.5 V195.5 H158.5 V198.5 H155.5 V195.5 H152.5 V192.5 H155.5 Z" fill="#0B4F6C" />
+    <!-- Warm brass stethoscope accent -->
+    <path d="M97 162 C91 180 91 196 102 201" fill="none" stroke="#0F2430" stroke-width="3" stroke-linecap="round" />
+    <path d="M143 162 C148 174 148 182 142 186" fill="none" stroke="#0F2430" stroke-width="3" stroke-linecap="round" />
+    <circle cx="102" cy="201" r="5" fill="#B87B3E" stroke="#0F2430" stroke-width="2" />
+    <!-- Neck -->
+    <path d="M106 132 H134 V159 C128 166 112 166 106 159 Z" fill="#0B4F6C" opacity="0.26" />
+    <!-- Neutral silhouette head -->
+    <ellipse cx="120" cy="98" rx="32" ry="38" fill="#0B4F6C" opacity="0.88" />
+    <!-- Front hair sweep -->
+    <path d="M87 95 C88 67 104 54 123 54 C140 54 153 67 153 90 C142 74 126 70 109 76 C99 80 92 86 87 95 Z" fill="#0F2430" />
+    <!-- Small subtle ear arc accent -->
+    <circle cx="88" cy="103" r="3" fill="#B87B3E" opacity="0.7" />
+    <circle cx="152" cy="103" r="3" fill="#B87B3E" opacity="0.7" />
+  </g>
+
+  <defs>
+    <clipPath id="p2-clip">
+      <rect width="240" height="240" rx="16" />
+    </clipPath>
+  </defs>
+
+  <!-- Sample illustration badge -->
+  <rect x="34" y="206" width="172" height="22" rx="11" fill="#0F2430" />
+  <text x="120" y="220.5" text-anchor="middle" font-family="system-ui, -apple-system, sans-serif" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#FFFFFF">SAMPLE ILLUSTRATION</text>
+</svg>
