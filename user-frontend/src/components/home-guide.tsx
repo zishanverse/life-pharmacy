@@ -1,64 +1,96 @@
+"use client";
+
 import Link from "next/link";
 import { ArrowUpRight, Plus } from "lucide-react";
 import { waNumber } from "@/lib/shop";
+import { useLanguage } from "./language-provider";
 
-const questions = [
+const questionsEn: [string, string][] = [
   [
     "Can I check a medicine that isn’t listed?",
-    "Yes. The product categories give an overview of the range. Use the medicine search to prepare a request with the exact name and strength. The pharmacy checks stock directly.",
+    "Yes. Use the medicine catalogue to search by brand, generic salt, or manufacturer. For items not listed yet, check availability directly at the pharmacy counter.",
   ],
   [
-    "When will I know the price?",
-    "The pharmacy confirms availability and the total amount before packing your order. You can review the details before you agree to buy.",
+    "Are prices shown on this site final?",
+    "No. Any MRP shown online is indicative only. The actual batch MRP printed on the medicine pack prevails at the counter during dispensing.",
   ],
   [
-    "Does the pharmacy deliver to my street?",
-    "Include your neighbourhood and PIN code in your enquiry. The team can then check delivery coverage before you share a full address.",
+    "Can I order or upload prescriptions online?",
+    "No. This website is strictly informational — there is no cart, checkout, payment gateway, or prescription upload. Please bring a valid prescription to the counter for Schedule H/H1/X medicines.",
   ],
   [
-    "Can I collect my order instead?",
-    "Ask for counter pickup when you send your list. Wait for the pharmacy to confirm your order is ready before travelling.",
+    "How do I verify the pharmacy’s licences and pharmacists?",
+    "Visit the Disclosures page to view licence details (with sensitive fields redacted before upload), registered pharmacist roster, duty hours, and grievance officer contact.",
+  ],
+];
+
+const questionsHi: [string, string][] = [
+  [
+    "क्या मैं उस दवा की जाँच कर सकता हूँ जो सूची में नहीं है?",
+    "हाँ। ब्रांड, जेनेरिक सॉल्ट या निर्माता से खोजने के लिए दवा सूची का उपयोग करें। जो दवा सूची में नहीं है, उसकी उपलब्धता सीधे काउंटर पर जाँचें।",
+  ],
+  [
+    "क्या वेबसाइट पर दिखने वाला मूल्य अंतिम है?",
+    "नहीं। ऑनलाइन दिखाया गया MRP केवल सांकेतिक है। दवा के पैक पर छपा वास्तविक बैच MRP ही काउंटर पर मान्य होगा।",
+  ],
+  [
+    "क्या मैं ऑनलाइन ऑर्डर या पर्ची अपलोड कर सकता हूँ?",
+    "नहीं। यह वेबसाइट केवल जानकारी के लिए है — इसमें कोई कार्ट, चेकआउट, भुगतान या पर्ची अपलोड नहीं है। शेड्यूल H/H1/X दवाओं के लिए वैध पर्ची काउंटर पर लाएँ।",
+  ],
+  [
+    "मैं फ़ार्मेसी के लाइसेंस और फ़ार्मासिस्ट कैसे सत्यापित करूँ?",
+    "लाइसेंस विवरण, पंजीकृत फ़ार्मासिस्ट सूची, ड्यूटी समय और शिकायत संपर्क देखने के लिए प्रकटीकरण पृष्ठ देखें।",
   ],
 ];
 
 export function HomeGuide() {
+  const { locale, t } = useLanguage();
+  const questions = locale === "hi" ? questionsHi : questionsEn;
+
   return (
     <>
       <section className="guide">
         <div className="shell info">
           <div className="shop-photo" aria-hidden="true" />
           <div>
-            <p className="label">Ordering guide</p>
-            <h2>
-              Prepare your
-              <br />
-              medicine list
-            </h2>
+            <p className="label">{t.nav.orderGuide}</p>
+            <h2>{t.home.howItWorksHeading}</h2>
             <ol>
               <li>
-                Copy the medicine name and strength from the pack or
-                prescription.
+                <span>
+                  <strong>{t.home.step1Title}</strong> — {t.home.step1Body}
+                </span>
               </li>
               <li>
-                Add the quantity you need for each item, one item per line.
+                <span>
+                  <strong>{t.home.step2Title}</strong> — {t.home.step2Body}
+                </span>
               </li>
               <li>
-                Choose counter pickup or include your neighbourhood for local
-                delivery.
+                <span>
+                  <strong>{t.home.step3Title}</strong> — {t.home.step3Body}
+                </span>
               </li>
             </ol>
-            <Link className="btn" href="/order">
-              How to order <ArrowUpRight />
-            </Link>
+            <div className="actions" style={{ marginTop: 18 }}>
+              <Link className="btn" href="/order">
+                {t.nav.orderGuide} <ArrowUpRight aria-hidden="true" />
+              </Link>
+              <Link className="btn btn-secondary" href="/disclosures">
+                {t.nav.disclosures}
+              </Link>
+            </div>
           </div>
         </div>
       </section>
       <section className="shell questions">
         <div>
-          <p className="label">Frequently asked questions</p>
-          <h2>Before you order</h2>
+          <p className="label">
+            {locale === "hi" ? "अक्सर पूछे जाने वाले प्रश्न" : "Frequently asked questions"}
+          </p>
+          <h2>{locale === "hi" ? "आने से पहले" : "Before you visit"}</h2>
           <Link href="/contact" className="link">
-            Contact the pharmacy <ArrowUpRight size={16} />
+            {t.nav.contact} <ArrowUpRight size={16} aria-hidden="true" />
           </Link>
         </div>
         <div>
@@ -74,13 +106,15 @@ export function HomeGuide() {
           {!waNumber && (
             <details name="orders">
               <summary>
-                Can I send my list online today?
+                {locale === "hi"
+                  ? "क्या डेमो मोड में WhatsApp पूछताछ सक्रिय है?"
+                  : "Is WhatsApp enquiry active in Demo Mode?"}
                 <Plus aria-hidden="true" />
               </summary>
               <p>
-                WhatsApp ordering is currently unavailable. You can still
-                prepare an enquiry on the search page and copy the text for
-                later.
+                {locale === "hi"
+                  ? "नहीं। डेमो मोड में वास्तविक फ़ोन और WhatsApp नंबर खाली रखे गए हैं ताकि कोई अनजान व्यक्ति को संदेश न जाए। आप फिर भी लाइव दवा सूची में उपलब्धता खोज सकते हैं।"
+                  : "No. Real phone and WhatsApp numbers are intentionally blank in Demo Mode so visitors never message a stranger. You can still browse and filter the live demo medicine catalogue."}
               </p>
             </details>
           )}
