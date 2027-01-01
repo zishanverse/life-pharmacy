@@ -1,73 +1,81 @@
+"use client";
+
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { useDemoStore } from "@/components/demo-store-provider";
+import { useLanguage } from "@/components/language-provider";
 import {
   areaIsSet,
   phoneIsSet,
-  shop,
   telHref,
   waHref,
   whatsappIsSet,
 } from "@/lib/shop";
 
-export const metadata = {
-  title: "How to order",
-  description:
-    "Three steps: send your list on WhatsApp, the shop confirms and packs, then delivery or collection.",
-};
-
 export default function OrderPage() {
+  const { store } = useDemoStore();
+  const { locale, t } = useLanguage();
+
   return (
-    <section className="section">
+    <section className="section disclosure-page">
       <div className="shell">
-        <p className="label">Order</p>
-        <h1>How to order</h1>
-        <p className="lede">
-          The whole order happens in one WhatsApp chat — there are no accounts
-          and no forms to fill on this site.
-        </p>
+        <p className="label">{t.nav.orderGuide}</p>
+        <h1>{t.pages.orderTitle}</h1>
+        <p className="lede">{t.pages.orderSubtitle}</p>
+
+        <div className="notice-box notice-info" style={{ marginBottom: "22px" }}>
+          <p style={{ margin: 0, fontSize: "14px" }}>
+            {locale === "hi"
+              ? "कोई ऑनलाइन कार्ट, चेकआउट या वेबसाइट पर पर्ची अपलोड नहीं है। यह पेज केवल काउंटर पूछताछ की प्रक्रिया समझाता है।"
+              : "No online cart, checkout, payment processing, or prescription upload exists on this website. This guide covers safe store enquiries only."}
+          </p>
+        </div>
 
         <div className="steps">
           <div className="step">
             <p className="step-num">1</p>
             <div>
-              <h2>Send your list</h2>
-              <p>
-                Message the medicines you need on WhatsApp — one name per line,
-                or a photo of the prescription.
-              </p>
+              <h2>{t.home.step1Title}</h2>
+              <p>{t.home.step1Body}</p>
             </div>
           </div>
           <div className="step">
             <p className="step-num">2</p>
             <div>
-              <h2>We confirm and pack</h2>
-              <p>
-                The shop replies on WhatsApp to confirm what is available and
-                the amount to pay. The order is packed once you confirm.
-              </p>
+              <h2>{t.home.step2Title}</h2>
+              <p>{t.home.step2Body}</p>
             </div>
           </div>
           <div className="step">
             <p className="step-num">3</p>
             <div>
-              <h2>Delivery or collection</h2>
-              <p>Choose local delivery or collect your order at the counter.</p>
+              <h2>{t.home.step3Title}</h2>
+              <p>{t.home.step3Body}</p>
             </div>
           </div>
         </div>
 
         <div className="rows">
           <div className="row">
-            <p className="row-label">Delivery area</p>
+            <p className="row-label">
+              {locale === "hi" ? "सेवा क्षेत्र" : "Local area"}
+            </p>
             <p>
               {areaIsSet
-                ? shop.area
-                : "Ask about coverage for your neighbourhood."}
+                ? store.profile.area
+                : locale === "hi"
+                  ? "अपने क्षेत्र की जानकारी काउंटर पर पूछें।"
+                  : "Ask at the counter regarding local walk-in availability."}
             </p>
           </div>
           <div className="row">
-            <p className="row-label">Outside the area?</p>
+            <p className="row-label">
+              {locale === "hi" ? "पूछताछ नोट" : "Enquiry note"}
+            </p>
             <p>
-              Send the list anyway — the shop will tell you on WhatsApp whether
-              delivery is possible.
+              {locale === "hi"
+                ? "ऑनलाइन भुगतान या स्वचालित दवा बदलाव उपलब्ध नहीं है। अंतिम पुष्टि पंजीकृत फ़ार्मासिस्ट ही करते हैं।"
+                : "Enquiries do not reserve stock or substitute medicines. Final verification happens with the registered pharmacist at the counter."}
             </p>
           </div>
         </div>
@@ -77,19 +85,32 @@ export default function OrderPage() {
             <a
               className="btn"
               href={waHref(
-                `Hello ${shop.name}, I would like to place an order.`,
+                `Hello ${store.profile.name}, I would like to enquire about medicine availability.`,
               )}
+              target="_blank"
+              rel="noopener noreferrer"
             >
-              Open WhatsApp
+              {locale === "hi" ? "WhatsApp पर पूछें" : "Enquire on WhatsApp"}
             </a>
           ) : (
-            <p>WhatsApp ordering is currently unavailable.</p>
+            <Link className="btn" href="/stock">
+              {t.home.ctaMedicines} <ArrowUpRight size={16} />
+            </Link>
           )}
           {phoneIsSet && (
             <a className="btn btn-secondary" href={telHref()}>
-              Call the shop
+              {locale === "hi" ? "फ़ोन करें" : "Call the counter"}
             </a>
           )}
+          <Link className="btn btn-secondary" href="/disclosures">
+            {t.nav.disclosures}
+          </Link>
+          <Link className="btn btn-secondary" href="/pharmacists">
+            {t.nav.pharmacists}
+          </Link>
+          <Link className="btn btn-ghost" href="/qr">
+            {t.nav.qrPoster}
+          </Link>
         </div>
       </div>
     </section>
